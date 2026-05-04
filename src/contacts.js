@@ -48,6 +48,7 @@ export async function deleteContact(id) {
     let index = contacts.findIndex(contact => contact.id === id);
     if (index > -1) {
         contacts.splice(index, 1);
+        await set(contacts);
         return true;
     }
     return false;
